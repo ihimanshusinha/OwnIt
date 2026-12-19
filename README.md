@@ -4,7 +4,7 @@
 
 OWNIT helps freshers identify GitHub repositories that look like copied tutorials and turn them into projects that demonstrate genuine skills, originality, and problem-solving.
 
-\<p align="center">   \<a href="[https://ownit-xi.vercel.app/](https://ownit-xi.vercel.app/)">\<strong>🌐 Live Application\</strong>\</a> ·   \<a href="[https://ownit-api-jomw.onrender.com/docs](https://ownit-api-jomw.onrender.com/docs)">\<strong>📚 API Documentation\</strong>\</a> ·   \<a href="[https://github.com/ankit071105/ownit-frontend](https://github.com/ankit071105/ownit-frontend)">\<strong>💻 Frontend Repository\</strong>\</a> \</p>
+🌐 [Live Application](https://ownit-xi.vercel.app/) · 📚 [API Documentation](https://ownit-api-jomw.onrender.com/docs) · 💻 [Frontend Repository](https://github.com/ankit071105/ownit-frontend)
 
 ---
 
@@ -26,7 +26,7 @@ That's the problem OWNIT aims to solve.
 
 1. **GitHub Repository Analysis:** Enter a GitHub username and scan up to 12 recent public repositories.
 2. **Originality Scoring:** Each repository receives an originality score from 0 to 100 using explainable, rule-based logic. No AI is involved in calculating the score.
-3. **Transparent Score Breakdown:** Every triggered rule is displayed with its corresponding points, making the scoring process easy to understand.
+3. **Transparent Score Breakdown:** Every triggered rule is displayed with its corresponding points.
 4. **AI-Powered Improvement Plan:** On request, OWNIT sends a repository's evidence to Groq and generates a personalized improvement plan.
 5. **Feature Suggestions:** Get three practical feature ideas that can make a project more useful and distinctive.
 6. **README Improvement:** Get suggestions for a better project name, description, topics, and README introduction.
@@ -38,13 +38,13 @@ That's the problem OWNIT aims to solve.
 
 OWNIT combines deterministic analysis with generative AI. The core originality score does not depend on an LLM, making it explainable and consistent.
 
-| Component    | Implementation                                                         | Why                                                                                  |
-| ------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `scoring.py` | Rule-based scoring                                                     | Deterministic, free, and every point can be explained                                |
-| `minhash.py` | MinHash implemented from scratch                                       | Detects starter-template READMEs without embeddings or an AI model                   |
-| `catalog.py` | Hand-built catalog of 40+ tutorial project ideas and starter file sets | Provides the reference data for tutorial-pattern detection                           |
-| `llm.py`     | HTTP integration with Groq using JSON output                           | Used only for improvement plans, keeping core scoring independent of AI availability |
-| `main.py`    | Async GitHub API calls, concurrency of 4, and TTL caching              | Helps manage GitHub rate limits and makes repeated scans faster                      |
+| Component | Implementation | Why |
+|---|---|---|
+| `scoring.py` | Rule-based scoring | Deterministic, free, and every point can be explained |
+| `minhash.py` | MinHash implemented from scratch | Detects starter-template READMEs without embeddings or an AI model |
+| `catalog.py` | Hand-built catalog of 40+ tutorial project ideas and starter file sets | Provides reference data for tutorial-pattern detection |
+| `llm.py` | HTTP integration with Groq using JSON output | Used only for improvement plans |
+| `main.py` | Async GitHub API calls, concurrency of 4, and TTL caching | Helps manage GitHub rate limits and makes repeated scans faster |
 
 Repositories are sorted from weakest to strongest so users can focus on the projects that need the most improvement.
 
@@ -58,35 +58,33 @@ OWNIT applies positive and negative points based on repository characteristics.
 
 ### Negative Signals
 
-| Signal                                                          | Points |
-| --------------------------------------------------------------- | -----: |
-| Repository is a fork                                            |    -45 |
-| Name exactly matches a tutorial project (e.g., `netflix-clone`) |    -30 |
-| README matches a starter template (MinHash ≥ 0.35)              |    -20 |
-| No README                                                       |    -15 |
-| 60% or more files are untouched starter files                   |    -15 |
-| 3 commits or fewer                                              |    -15 |
-| Close to a tutorial idea, but with additional words in the name |    -12 |
-| README credits a tutorial or course                             |    -10 |
-| All commits happened on a single day                            |     -8 |
-| README contains fewer than 40 words                             |     -8 |
+| Signal | Points |
+|---|---:|
+| Repository is a fork | -45 |
+| Name exactly matches a tutorial project (e.g., `netflix-clone`) | -30 |
+| README matches a starter template (MinHash ≥ 0.35) | -20 |
+| No README | -15 |
+| 60% or more files are untouched starter files | -15 |
+| 3 commits or fewer | -15 |
+| Close to a tutorial idea, but with additional words in the name | -12 |
+| README credits a tutorial or course | -10 |
+| All commits happened on a single day | -8 |
+| README contains fewer than 40 words | -8 |
 
 ### Positive Signals
 
-| Signal                                                        | Points |
-| ------------------------------------------------------------- | -----: |
-| Commits spread over 10+ days                                  |    +10 |
-| README explains the problem and design decisions (120+ words) |    +10 |
-| 40+ files                                                     |     +5 |
+| Signal | Points |
+|---|---:|
+| Commits spread over 10+ days | +10 |
+| README explains the problem and design decisions (120+ words) | +10 |
+| 40+ files | +5 |
 
 ### Understanding Your Score
 
-\<text-placeholder>\</text-placeholder>
-
-| Score    | Interpretation        |
-| -------- | --------------------- |
-| 70–100   | Reads as yours        |
-| 40–69    | Partly yours          |
+| Score | Interpretation |
+|---|---|
+| 70–100 | Reads as yours |
+| 40–69 | Partly yours |
 | Below 40 | Reads like a tutorial |
 
 **Important:** The score is an explainable heuristic, not a definitive judgment of whether a project is copied or original.
@@ -118,7 +116,7 @@ This separation keeps the scoring system deterministic while allowing AI to help
              GitHub Username
                     |
                     v
-             GitHub API
+                GitHub API
                     |
                     v
           Fetch Recent Public Repos
@@ -151,29 +149,21 @@ This separation keeps the scoring system deterministic while allowing AI to help
                     |
                     v
           "Make It Yours" Plan
-                    |
-          +---------+---------+
-          |         |         |
-          v         v         v
-       Feature   README    Interview
-      Suggestions Updates    Answer
 ```
 
 ---
 
 ## 🔌 API Documentation
 
-The backend exposes the following API endpoints:
-
-**Base URL:** [https://ownit-api-jomw.onrender.com](https://ownit-api-jomw.onrender.com)
+**Base URL:** `https://ownit-api-jomw.onrender.com`
 
 **Interactive API Documentation:** [Swagger UI](https://ownit-api-jomw.onrender.com/docs)
 
-| Method | Endpoint               | Description                                                        |
-| ------ | ---------------------- | ------------------------------------------------------------------ |
-| `GET`  | `/api/health`          | Returns server status and whether API keys are configured          |
-| `GET`  | `/api/scan/{username}` | Scans a GitHub username and returns repository scores              |
-| `POST` | `/api/plan`            | Generates an AI-powered improvement plan for a selected repository |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` | Returns server status and whether API keys are configured |
+| `GET` | `/api/scan/{username}` | Scans a GitHub username and returns repository scores |
+| `POST` | `/api/plan` | Generates an AI-powered improvement plan for a selected repository |
 
 ### Example Request — Generate an Improvement Plan
 
@@ -198,19 +188,19 @@ The endpoint returns an AI-generated plan for improving the selected repository.
 
 ## 🛠️ Tech Stack
 
-| Category             | Technologies                                  |
-| -------------------- | --------------------------------------------- |
-| Backend              | Python, FastAPI                               |
-| Frontend             | React / Next.js (see frontend implementation) |
-| AI Integration       | Groq API                                      |
-| AI Model             | Groq-hosted LLM                               |
-| Repository Data      | GitHub REST API                               |
-| Similarity Detection | MinHash                                       |
-| Scoring Engine       | Custom rule-based Python logic                |
-| Caching              | TTL-based in-memory cache                     |
-| API Communication    | Asynchronous HTTP requests                    |
-| Backend Deployment   | Render                                        |
-| Frontend Deployment  | Vercel                                        |
+| Category | Technologies |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | React / Next.js |
+| AI Integration | Groq API |
+| AI Model | Groq-hosted LLM |
+| Repository Data | GitHub REST API |
+| Similarity Detection | MinHash |
+| Scoring Engine | Custom rule-based Python logic |
+| Caching | TTL-based in-memory cache |
+| API Communication | Asynchronous HTTP requests |
+| Backend Deployment | Render |
+| Frontend Deployment | Vercel |
 
 ---
 
@@ -266,9 +256,7 @@ GROQ_API_KEY=your_groq_api_key
 
 The GitHub token only needs public repository read access for the described functionality.
 
-Get your Groq API key from:
-
-[Groq Console](https://console.groq.com/keys)
+Get your Groq API key from the [Groq Console](https://console.groq.com/keys).
 
 ### 5. Start the Backend
 
@@ -296,18 +284,18 @@ http://127.0.0.1:8000/docs
 
 OWNIT is deployed using Vercel and Render.
 
-| Component            | Platform | Link                                                                |
-| -------------------- | -------- | ------------------------------------------------------------------- |
-| Live Application     | Vercel   | [ownit-xi.vercel.app](https://ownit-xi.vercel.app/)                 |
-| Backend API          | Render   | [ownit-api-jomw.onrender.com](https://ownit-api-jomw.onrender.com/) |
-| API Documentation    | Render   | [Swagger UI](https://ownit-api-jomw.onrender.com/docs)              |
-| Frontend Source Code | GitHub   | [ownit-frontend](https://github.com/ankit071105/ownit-frontend)     |
+| Component | Platform | Link |
+|---|---|---|
+| Live Application | Vercel | [Open OWNIT](https://ownit-xi.vercel.app/) |
+| Backend API | Render | [Open API](https://ownit-api-jomw.onrender.com/) |
+| API Documentation | Render | [Swagger UI](https://ownit-api-jomw.onrender.com/docs) |
+| Frontend Source Code | GitHub | [ownit-frontend](https://github.com/ankit071105/ownit-frontend) |
 
 ---
 
 ## ⚠️ Known Limitations
 
-- **Name Matching:** A genuine project can be flagged if it shares a common name with a tutorial project. For example, a serious weather-data pipeline named `weather` may receive a name-based penalty.
+- **Name Matching:** A genuine project can be flagged if it shares a common name with a tutorial project.
 - **Starter README Detection:** MinHash fingerprints use short paraphrases of starter templates rather than complete template repositories.
 - **Commit Analysis:** Only the repository owner's commits are counted, and only the latest 100 commits are considered.
 - **In-Memory Cache:** The cache resets whenever the free Render instance restarts.
@@ -350,8 +338,6 @@ Computer Science Engineering | AI & Full-Stack Development
 
 ---
 
-\<p align="center">
-&#x20; \<strong>OWNIT — Build it. Understand it. Own it.\</strong>
-\</p>
-
- 
+<p align="center">
+  <strong>OWNIT — Build it. Understand it. Own it.</strong>
+</p>
